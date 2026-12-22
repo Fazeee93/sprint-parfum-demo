@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SPRINT parfum — колесо ароматів · Слобожанське</title>
+<meta name="claude:search" content="Світлий демо-сайт парфумерії SPRINT з інтерактивним колесом ароматів. Відвідувач крутить колесо родин ароматів, дивиться гардероб ароматів під різні випадки, порівнює стійкість у таблиці, збирає набір пробників і замовляє в Telegram.">
+<meta name="description" content="Обирайте аромат за настроєм: свіжі, квіткові, солодкі, східні, деревні. Парфумерія SPRINT у Слобожанському, замовлення в Telegram.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#17181f;--muted:#646a76;--line:#dde2e8;--acc:#4BA3C7;--disp:"Tenor Sans",Georgia,serif;--sans:"Golos Text",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.08;margin:0;letter-spacing:-.005em}
+h2{font-size:clamp(34px,4.6vw,54px);margin-bottom:12px}
+.lead{color:var(--muted);max-width:58ch;margin:0 0 32px;font-size:17px}
+section{padding:90px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 22px;font:600 15px var(--sans);
+  cursor:pointer;text-decoration:none;background:var(--ink);color:#fff;transition:transform .2s,opacity .2s}
+.btn:hover{transform:translateY(-1px)}.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+header{position:sticky;top:0;z-index:20;background:rgba(238,241,244,.85);backdrop-filter:blur(12px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-family:var(--disp);font-size:22px;letter-spacing:.2em;text-decoration:none}
+.logo span{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-left:8px;transition:background .5s}
+nav{display:flex;gap:24px;font-size:14px;color:var(--muted)}nav a{text-decoration:none}nav a:hover{color:var(--ink)}
+@media(max-width:860px){nav{display:none}}
+
+/* hero + wheel */
+.hero{padding:40px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,84px)}
+.hero p{color:var(--muted);font-size:18px;max-width:42ch;margin:20px 0 28px}
+.wheelbox{position:relative;max-width:520px;width:100%;justify-self:center}
+#wheel{width:100%;height:auto;display:block;transition:transform .9s cubic-bezier(.6,.05,.2,1)}
+#wheel path{cursor:pointer;transition:opacity .3s,transform .3s;transform-origin:250px 250px}
+#wheel path:hover{opacity:.85}#wheel path:focus{outline:none}#wheel path:focus-visible{stroke:#17181f;stroke-width:5}#wheel text{pointer-events:none;font:500 15px var(--sans);fill:#fff}
+.hub{position:absolute;inset:31%;border-radius:50%;background:var(--card);display:grid;place-content:center;text-align:center;
+  box-shadow:0 18px 50px rgba(23,24,31,.12);padding:10px}
+.hub b{font-family:var(--disp);font-weight:400;font-size:clamp(22px,3vw,32px);display:block}.hub small{color:var(--muted);font-size:13px}
+.pin{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border:11px solid transparent;border-top:16px solid var(--ink)}
+.famstrip{grid-column:1/-1;display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.mini{flex:none;width:250px;background:var(--card);border-radius:18px;padding:10px;display:flex;gap:12px;align-items:center;text-decoration:none;cursor:pointer;
+  border:1.5px solid transparent;animation:pop .45s both}
+.mini:hover{border-color:var(--acc)}
+.mini img{width:58px;height:70px;object-fit:cover;border-radius:12px}.mini b{display:block;font-weight:600}.mini small{color:var(--muted)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.wheelbox{max-width:380px}}
+
+/* wardrobe */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tab{border:0;background:var(--card);border-radius:12px;padding:11px 16px;font:500 15px var(--sans);cursor:pointer;color:var(--muted)}
+.tab.on{background:var(--ink);color:#fff}
+.ward{display:grid;grid-template-columns:1.1fr 2fr;gap:18px}
+.ward .why{background:var(--ink);color:#fff;border-radius:24px;padding:32px}
+.ward .why h3{font-size:34px;margin-bottom:10px}.ward .why p{color:#b9bdc7;margin:0}
+.ward .list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.ward{grid-template-columns:1fr}.ward .list{grid-template-columns:1fr 1fr}}
+
+/* tiles */
+.tile{border-radius:24px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.tile .ph{background:var(--tint);aspect-ratio:1/1;overflow:hidden}.tile .ph img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+.tile .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tile h3{font-size:25px}.tile .tag{font-size:13px;color:var(--muted)}
+.tile .nt{font-size:14px;color:#3b3f49}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-radius:12px;padding:3px;margin-top:auto}
+.seg button{border:0;background:transparent;border-radius:9px;padding:7px 0;font:600 13px var(--sans);color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tile .buy{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.tile .buy b{font-size:20px}.tile .buy .btn{padding:10px 16px;font-size:14px;background:var(--c,var(--ink))}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+
+/* cheat sheet */
+.sheet{background:var(--card);border-radius:24px;overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th{font:600 13px var(--sans);color:var(--muted);text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap}
+th[aria-sort]::after{content:" ↓"}
+td{padding:12px 18px;border-bottom:1px solid var(--line)}tr:last-child td{border:0}
+td .sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:10px;vertical-align:-1px}
+.pw{display:flex;gap:4px}.pw i{width:22px;height:8px;border-radius:4px;background:var(--line)}.pw i.f{background:var(--ink)}
+.ss{display:flex;gap:4px}.ss i{font-style:normal;opacity:.18}.ss i.f{opacity:1}
+
+/* set builder */
+.setbox{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;align-items:start}
+.slots{background:var(--ink);color:#fff;border-radius:28px;padding:32px}
+.slots h3{font-size:34px}.slots p{color:#b9bdc7}
+.slotrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.slot{aspect-ratio:3/4;border-radius:18px;border:1.5px dashed rgba(255,255,255,.3);display:grid;place-items:center;overflow:hidden;color:#8d93a0;font-size:13px;text-align:center;cursor:pointer;background:none}
+.slot img{width:100%;height:100%;object-fit:cover}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.sum s{color:#8d93a0}.sum b{font-size:26px}
+.sum .btn{background:#fff;color:var(--ink)}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.palette button{border:0;background:var(--card);border-radius:16px;padding:8px;cursor:pointer;text-align:left;font:500 13px var(--sans);display:flex;gap:8px;align-items:center}
+.palette button img{width:40px;height:48px;object-fit:cover;border-radius:10px}
+.palette button.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+@media(max-width:860px){.setbox{grid-template-columns:1fr}.palette{grid-template-columns:1fr 1fr}}
+
+/* order steps / visit */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{background:var(--card);border-radius:22px;padding:26px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;margin-bottom:16px}
+.steps b{font-size:18px}.steps p{color:var(--muted);margin:6px 0 0}
+.visit{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;margin-top:18px}
+.vcard{background:var(--card);border-radius:24px;padding:30px}.vcard dt{color:var(--muted);font-size:13px;margin-top:16px}.vcard dd{margin:2px 0 0;font-size:18px}
+.visit iframe{width:100%;min-height:320px;height:100%;border:0;border-radius:24px}
+@media(max-width:860px){.steps,.visit{grid-template-columns:1fr}}
+details{background:var(--card);border-radius:18px;padding:18px 22px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font-size:22px;line-height:1}details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:10px 0 0}
+footer{padding:34px 0 110px;color:var(--muted);font-size:14px}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}.bar .btn{width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+@media(max-width:860px){.bar{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.maplink{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-height:300px;text-decoration:none;background:repeating-linear-gradient(45deg,#e4e9ee 0 14px,#eef1f4 14px 28px)!important}.maplink b{font-family:var(--disp);font-weight:400;font-size:30px}.maplink span{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#">SPRINT<span id="dot"></span></a>
+  <nav><a href="#wheel-sec">Колесо ароматів</a><a href="#wardrobe">Гардероб</a><a href="#catalog">Каталог</a><a href="#sheet">Шпаргалка</a><a href="#set">Набір пробників</a><a href="#visit">Контакти</a></nav>
+  <a class="btn line" id="tgTop" style="padding:9px 16px">Telegram</a>
+</div></header>
+
+<section class="hero" id="wheel-sec"><div class="wrap">
+  <div>
+    <h1>Обери настрій, а аромат знайдемо ми</h1>
+    <p>Покрутіть колесо: кожен сектор — родина ароматів. Під ним одразу з'являться парфуми з нашого магазину SPRINT у Слобожанському.</p>
+    <a class="btn" href="#catalog">Увесь каталог</a>
+  </div>
+  <div class="wheelbox"><div class="pin"></div><svg id="wheel" viewBox="0 0 500 500" role="group" aria-label="Колесо ароматів"></svg>
+    <div class="hub"><b id="hubName"></b><small id="hubCount"></small></div></div>
+  <div class="famstrip" id="strip" aria-live="polite"></div>
+</div></section>
+
+<section id="wardrobe"><div class="wrap">
+  <h2>Гардероб ароматів</h2>
+  <p class="lead">Один аромат на все життя — це нудно. Ось що ми радимо мати під різні випадки.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="ward"><div class="why" id="why"></div><div class="list" id="wlist"></div></div>
+</div></section>
+
+<section id="catalog"><div class="wrap">
+  <h2>Каталог</h2>
+  <p class="lead">Оберіть об'єм прямо на картці: 5 мл — пробник, 15–50 мл — флакон-спрей. «Замовити» відкриє наш Telegram-бот з уже обраним ароматом.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="sheet"><div class="wrap">
+  <h2>Шпаргалка</h2>
+  <p class="lead">Усі аромати в одній таблиці. Натисніть на заголовок, щоб відсортувати.</p>
+  <div class="sheet"><table><thead><tr><th data-s="name">Аромат</th><th data-s="fam">Родина</th><th data-s="g">Для кого</th><th data-s="power">Стійкість</th><th>Сезон</th><th data-s="price">Ціна 30 мл</th></tr></thead><tbody id="tbody"></tbody></table></div>
+</div></section>
+
+<section id="set"><div class="wrap setbox">
+  <div class="slots">
+    <h3>Збери набір пробників</h3>
+    <p>Три аромати по 5 мл у подарунковій коробці. Знижка 15%.</p>
+    <div class="slotrow" id="slots"></div>
+    <div class="sum"><span id="setSum">Оберіть три аромати праворуч</span><a class="btn" id="setBtn" style="opacity:.5">Замовити</a></div>
+  </div>
+  <div class="palette" id="palette"></div>
+</div></section>
+
+<section id="visit"><div class="wrap">
+  <h2>Як замовити</h2>
+  <ol class="steps">
+    <li><b>Оберіть аромат</b><p>На сайті або в магазині: там є тестери всіх ароматів.</p></li>
+    <li><b>Напишіть боту</b><p>Кнопка «Замовити» відкриє Telegram з обраним ароматом. Лишається телефон і доставка.</p></li>
+    <li><b>Заберіть</b><p>Самовивіз з магазину SPRINT або Нова пошта по всій Україні.</p></li>
+  </ol>
+  <div class="visit">
+    <div class="vcard"><h3 style="font-size:30px">Магазин SPRINT</h3>
+      <dl><dt>Адреса</dt><dd id="addr"></dd><dt>Графік</dt><dd id="hours"></dd><dt>Telegram</dt><dd><a id="tgLink"></a></dd></dl></div>
+    <a class="vcard maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A1%D0%BB%D0%BE%D0%B1%D0%BE%D0%B6%D0%B0%D0%BD%D1%81%D1%8C%D0%BA%D0%B5%20%D1%80%D0%B8%D0%BD%D0%BE%D0%BA" target="_blank" rel="noopener"><b>📍 Відкрити на карті</b><span>Центральна вулиця, центр ринку, Слобожанське</span></a>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Питання</h2>
+  <details><summary>Чим відрізняються родини ароматів?</summary><p>Свіжі й цитрусові — легкі, на день і літо. Квіткові — ніжні й жіночні. Солодкі — затишні, як десерт. Східні — теплі й глибокі, на вечір. Деревні — стримані й упевнені.</p></details>
+  <details><summary>Який об'єм обрати?</summary><p>Якщо аромат новий для вас, почніть із пробника 5 мл. 15 мл зручно носити із собою, 30–50 мл вигідніші за ціною за мілілітр.</p></details>
+  <details><summary>Можна прийти й понюхати?</summary><p>Так, у магазині SPRINT на ринку є тестери. Працюємо щодня з 8:00 до 14:00, крім понеділка.</p></details>
+  <details><summary>Як оплатити?</summary><p>Під час оформлення в боті: на картку або при отриманні на Новій пошті. При самовивозі — у магазині.</p></details>
+</div></section>
+
+<footer><div class="wrap"><span>SPRINT parfum · Слобожанське</span><span>Демо-версія сайту</span></div></footer>
+<div class="bar"><a class="btn" id="tgBar">Замовити в Telegram</a></div>
+
+<script src="../data.js"></script>
+<script>
+const $ = s => document.querySelector(s), FAM = SP.fams, keys = Object.keys(FAM);
+const tint = (hex, a) => hex + Math.round(a * 255).toString(16).padStart(2, "0");
+["#tgTop","#tgBar","#tgLink"].forEach(s => $(s).href = `https://t.me/${SP.bot}`);
+$("#tgLink").textContent = "@" + SP.bot; $("#addr").textContent = SP.address; $("#hours").textContent = SP.hours;
+
+/* колесо */
+const R = 240, r0 = 0, C = 250, step = 360 / keys.length;
+const pt = (a, rad) => [C + rad * Math.sin(a * Math.PI / 180), C - rad * Math.cos(a * Math.PI / 180)];
+$("#wheel").innerHTML = keys.map((k, i) => {
+  const a0 = i * step - step / 2, a1 = a0 + step, [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R), [tx, ty] = pt(i * step, 178);
+  return `<path d="M${C},${C} L${x0},${y0} A${R},${R} 0 0 1 ${x1},${y1} Z" fill="${FAM[k][1]}" data-k="${k}" tabindex="0" aria-label="${FAM[k][0]}"/>
+    <text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="middle" transform="rotate(${i*step} ${tx} ${ty})">${FAM[k][2]} ${FAM[k][0]}</text>`;
+}).join("") + `<circle cx="250" cy="250" r="242" fill="none" stroke="#fff" stroke-width="4"/>` +
+  keys.map((_, i) => { const [x, y] = pt(i * step - step / 2, R); return `<line x1="250" y1="250" x2="${x}" y2="${y}" stroke="#fff" stroke-width="4"/>`; }).join("");
+let rot = 0;
+function pickFam(k) {
+  const i = keys.indexOf(k), target = -i * step;
+  rot += ((target - rot) % 360 + 540) % 360 - 180;
+  $("#wheel").style.transform = `rotate(${rot}deg)`;
+  const list = SP.items.filter(it => it.fam === k);
+  document.documentElement.style.setProperty("--acc", FAM[k][1]);
+  $("#hubName").textContent = FAM[k][0];
+  $("#hubCount").textContent = list.length ? `${list.length} ${list.length === 1 ? "аромат" : list.length < 5 ? "аромати" : "ароматів"}` : "скоро в наявності";
+  $("#strip").innerHTML = list.map((it, j) => `<a class="mini" href="#a${it.id}" style="animation-delay:${j*70}ms"><img src="../img/${it.id}.jpg" alt=""><span><b>${it.name}</b><small>${SP.genders[it.g]} · від ${SP.from(it)} ₴</small></span></a>`).join("")
+    || `<p class="lead" style="margin:0">Цитрусові аромати незабаром з'являться. Поки погляньте на свіжі.</p>`;
+}
+$("#wheel").addEventListener("click", e => { const p = e.target.closest("path"); if (p) pickFam(p.dataset.k); });
+$("#wheel").addEventListener("keydown", e => { const p = e.target.closest("path"); if (p && e.key === "Enter") pickFam(p.dataset.k); });
+pickFam("fresh");
+
+/* плитки */
+const vol = {};
+function tile(it) {
+  const v = vol[it.id] || "30";
+  return `<article class="tile" id="a${it.id}" style="--tint:${tint(it.color,.22)};--c:${FAM[it.fam][1]}">
+    <div class="ph"><img src="../img/${it.id}.jpg" alt="${it.name}" loading="lazy"></div>
+    <div class="in"><span class="tag">${FAM[it.fam][2]} ${FAM[it.fam][0]} · ${SP.genders[it.g]}</span><h3>${it.name}</h3>
+    <div class="nt">${it.top} → ${it.heart} → ${it.base}</div>
+    <div class="seg" data-id="${it.id}">${SP.vols.map(x => `<button class="${x===v?'on':''}" data-v="${x}">${x} мл</button>`).join("")}</div>
+    <div class="buy"><b>${it.prices[v]} ₴</b><a class="btn" href="${SP.link(it.id, v)}" target="_blank" rel="noopener">Замовити</a></div></div></article>`;
+}
+const renderGrid = () => $("#grid").innerHTML = SP.items.map(tile).join("");
+renderGrid();
+$("#grid").addEventListener("click", e => { const b = e.target.closest(".seg button"); if (!b) return;
+  const id = +b.parentNode.dataset.id; vol[id] = b.dataset.v; $("#a" + id).outerHTML = tile(SP.byId(id)); });
+
+/* гардероб */
+const WARD = [
+  ["office", "💼 Офіс", "На роботу", "Легкі й чисті аромати, які не заважають колегам, але тримаються до вечора.", [4, 3, 12]],
+  ["date", "🌙 Побачення", "На побачення", "Теплі, трохи солодкі, з помітним шлейфом. Такі запам'ятовують.", [1, 7, 11]],
+  ["weekend", "☀️ Вихідні", "На вихідні", "Соковиті й бадьорі, для прогулянок, пікніка й гарного настрою.", [8, 10, 5]],
+  ["winter", "❄️ Зимовий вечір", "Холодної пори", "Глибокі аромати з ваніллю, амброю й удом, що гріють у мороз.", [9, 2, 6]],
+];
+let wi = 0;
+function renderWard() {
+  $("#tabs").innerHTML = WARD.map((w, i) => `<button class="tab ${i===wi?'on':''}" data-i="${i}">${w[1]}</button>`).join("");
+  const w = WARD[wi]; $("#why").innerHTML = `<h3>${w[2]}</h3><p>${w[3]}</p>`;
+  $("#wlist").innerHTML = w[4].map(id => { const it = SP.byId(id); return `<a class="tile" href="#a${id}" style="--tint:${tint(it.color,.22)};text-decoration:none">
+    <div class="ph"><img src="../img/${id}.jpg" alt="${it.name}" loading="lazy"></div><div class="in"><h3>${it.name}</h3><span class="tag">${it.mood}</span></div></a>`; }).join("");
+}
+$("#tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) { wi = +b.dataset.i; renderWard(); } });
+renderWard();
+
+/* шпаргалка */
+let sortBy = "power";
+const SI = {spring: "🌱", summer: "☀️", autumn: "🍂", winter: "❄️"};
+function renderSheet() {
+  const val = it => sortBy === "price" ? it.prices["30"] : sortBy === "name" ? it.name : sortBy === "fam" ? FAM[it.fam][0] : sortBy === "g" ? SP.genders[it.g] : -it.power;
+  const rows = [...SP.items].sort((a, b) => val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : 0);
+  $("#tbody").innerHTML = rows.map(it => `<tr><td><span class="sw" style="background:${it.color}"></span><a href="#a${it.id}">${it.name}</a></td>
+    <td>${FAM[it.fam][0]}</td><td>${SP.genders[it.g]}</td><td><span class="pw">${[1,2,3].map(i=>`<i class="${i<=it.power?'f':''}"></i>`).join("")}</span></td>
+    <td><span class="ss">${Object.keys(SI).map(s=>`<i class="${it.seasons.includes(s)?'f':''}" title="${SP.seasons[s]}">${SI[s]}</i>`).join("")}</span></td><td>${it.prices["30"]} ₴</td></tr>`).join("");
+  document.querySelectorAll("th").forEach(th => th.toggleAttribute("aria-sort", th.dataset.s === sortBy));
+}
+document.querySelector("thead").addEventListener("click", e => { const th = e.target.closest("th[data-s]"); if (th) { sortBy = th.dataset.s; renderSheet(); } });
+renderSheet();
+
+/* набір */
+const set = [];
+function renderSet() {
+  $("#slots").innerHTML = [0,1,2].map(i => set[i] ? `<button class="slot" data-i="${i}" aria-label="Прибрати ${SP.byId(set[i]).name}"><img src="../img/${set[i]}.jpg" alt=""></button>` : `<div class="slot">пробник ${i+1}</div>`).join("");
+  $("#palette").innerHTML = SP.items.map(it => `<button class="${set.includes(it.id)?'sel':''}" data-id="${it.id}"><img src="../img/${it.id}.jpg" alt="">${it.name}</button>`).join("");
+  const sum = set.reduce((s, id) => s + SP.byId(id).prices["5"], 0), price = Math.round(sum * .85 / 10) * 10, b = $("#setBtn");
+  if (set.length === 3) { $("#setSum").innerHTML = `<s>${sum} ₴</s> <b>${price} ₴</b>`; b.href = `https://t.me/${SP.bot}?start=gift_${set.join("-")}`; b.target = "_blank"; b.style.opacity = 1; }
+  else { $("#setSum").textContent = `Обрано ${set.length} з 3`; b.removeAttribute("href"); b.style.opacity = .5; }
+}
+$("#palette").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const id = +b.dataset.id, i = set.indexOf(id);
+  if (i >= 0) set.splice(i, 1); else if (set.length < 3) set.push(id); renderSet(); });
+$("#slots").addEventListener("click", e => { const b = e.target.closest("button.slot"); if (b) { set.splice(+b.dataset.i, 1); renderSet(); } });
+renderSet();
+</script>
+</body>
+</html>

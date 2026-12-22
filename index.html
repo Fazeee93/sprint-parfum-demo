@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SPRINT parfum — знайди свій аромат · Слобожанське</title>
+<meta name="claude:search" content="Демо-сайт парфумерії SPRINT у Слобожанському в темних сливово-бурштинових тонах. Відвідувач проходить підбір аромату за чотири питання, переглядає каталог із пірамідою нот і цінами за об'єм, збирає набір пробників і замовляє через Telegram-бот. Схоже на сайт нішевої парфумерії.">
+<meta name="description" content="Парфумерія в магазині SPRINT, Слобожанське. Підбір аромату за хвилину, пробники від 120 грн, подарункові набори, замовлення в Telegram.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#140c14;--plum:#22121f;--plum2:#2e1a2a;--line:rgba(243,233,220,.12);--text:#f3e9dc;--muted:#a8949f;
+  --amber:#e0a458;--amber2:#c8771e;--serif:"Cormorant Garamond",Georgia,serif;--sans:Manrope,system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0}
+h2{font-size:clamp(36px,5vw,58px);margin-bottom:14px}
+.lead{color:var(--muted);max-width:56ch;margin:0 0 34px;font-size:17px}
+section{padding:96px 0;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:15px 26px;font:600 15px var(--sans);
+  cursor:pointer;text-decoration:none;transition:transform .2s,background .2s}
+.btn.gold{background:var(--amber);color:#1b0f12}.btn.gold:hover{background:#ecb871;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px rgba(243,233,220,.35)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--amber);color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(20,12,20,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--serif);font-size:26px;letter-spacing:.14em;text-decoration:none}
+.logo small{font-family:var(--sans);font-size:11px;letter-spacing:.08em;color:var(--amber);margin-left:6px}
+nav{display:flex;gap:26px;font-size:14px}nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--text)}
+@media(max-width:820px){nav{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 40px;border:0}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(50px,7.4vw,98px);letter-spacing:-.01em}
+.hero p{color:var(--muted);font-size:18px;max-width:44ch;margin:22px 0 32px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .meta{display:flex;gap:28px;margin-top:40px;color:var(--muted);font-size:14px}
+.hero .meta b{display:block;color:var(--text);font-size:22px;font-weight:600}
+.stage{position:relative;aspect-ratio:9/11;max-height:640px;justify-self:center;width:100%}
+.stage img{width:100%;height:100%;object-fit:cover;border-radius:28px;mask-image:radial-gradient(closest-side,#000 70%,transparent)}
+#mist{position:absolute;inset:0;pointer-events:none}
+.note-chip{position:absolute;padding:8px 14px;border-radius:999px;background:rgba(34,18,31,.75);backdrop-filter:blur(6px);
+  border:1px solid var(--line);font-size:13px;white-space:nowrap;animation:float 7s ease-in-out infinite}
+.note-chip i{font-style:normal;color:var(--amber);margin-right:6px}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.stage{max-width:420px}.hero{padding-top:30px}}
+
+/* quiz */
+.quiz{background:var(--plum);border-radius:30px;padding:40px;display:grid;grid-template-columns:260px 1fr;gap:40px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;padding:12px 0;color:var(--muted);border-bottom:1px solid var(--line);font-size:15px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  border:1px solid var(--line);margin-right:12px;font-size:12px}
+.steps li.on{color:var(--text)}.steps li.on::before{background:var(--amber);color:#1b0f12;border-color:var(--amber)}
+.steps li.ok::before{content:"✓";color:var(--amber)}
+.q h3{font-size:34px;margin-bottom:6px}.q .hint{color:var(--muted);margin:0 0 22px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.opt{background:var(--plum2);border:1px solid var(--line);color:var(--text);border-radius:18px;padding:18px;text-align:left;cursor:pointer;
+  font:500 15px var(--sans);transition:border-color .2s,background .2s}
+.opt span{display:block;font-size:26px;margin-bottom:6px}.opt small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.opt:hover{border-color:rgba(224,164,88,.5)}.opt.sel{border-color:var(--amber);background:#3a2133}
+.qnav{display:flex;justify-content:space-between;margin-top:24px}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.res .card .pct{position:absolute;top:12px;left:12px;background:var(--amber);color:#1b0f12;border-radius:999px;padding:4px 10px;font-weight:700;font-size:13px}
+@media(max-width:820px){.quiz{grid-template-columns:1fr;padding:24px}.steps{display:flex;gap:6px}.steps li{border:0;font-size:0;padding:0}
+  .steps li::before{margin:0}.res{grid-template-columns:1fr}}
+
+/* catalog */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:9px 16px;font:500 14px var(--sans);cursor:pointer}
+.chip.on{background:var(--text);color:var(--night);border-color:var(--text)}
+.sep{width:1px;background:var(--line);margin:0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{position:relative;background:var(--plum);border-radius:22px;overflow:hidden;cursor:pointer;border:1px solid transparent;transition:border-color .25s}
+.card:hover{border-color:rgba(224,164,88,.45)}
+.card .ph{aspect-ratio:1/1.05;overflow:hidden}.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.04)}
+.card .in{padding:16px 18px 20px}.card h3{font-size:28px}
+.card .fam{color:var(--muted);font-size:13px;margin:2px 0 10px}
+.card .notes{font-size:14px;color:#d6c7ba;min-height:44px}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.card .price{font-weight:700}.card .price small{color:var(--muted);font-weight:500}
+.dots{display:flex;gap:3px}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(243,233,220,.18)}.dots i.f{background:var(--amber)}
+
+/* pyramid */
+.pyr{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:p}
+.pyr div{background:var(--plum);border-radius:22px;padding:28px;position:relative;overflow:hidden}
+.pyr div::after{content:"";position:absolute;right:-40px;bottom:-40px;width:140px;height:140px;border-radius:50%;
+  background:radial-gradient(var(--c),transparent 70%);opacity:.45}
+.pyr b{font-family:var(--serif);font-size:30px;font-weight:500;display:block}
+.pyr .t{color:var(--amber);font-size:13px;letter-spacing:.02em;margin-bottom:12px;display:block}
+.pyr p{color:var(--muted);margin:10px 0 0;font-size:15px}
+@media(max-width:820px){.pyr{grid-template-columns:1fr}}
+
+/* samples & gift */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:var(--plum);border-radius:30px;padding:36px}
+.panel h3{font-size:36px;margin-bottom:8px}.panel p{color:var(--muted)}
+.big{font-family:var(--serif);font-size:64px;color:var(--amber);line-height:1}
+.pick{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:18px 0}
+.pick button{aspect-ratio:1/1.2;border-radius:14px;border:2px solid transparent;padding:0;overflow:hidden;cursor:pointer;background:none;position:relative}
+.pick button img{width:100%;height:100%;object-fit:cover}
+.pick button.sel{border-color:var(--amber)}.pick button.sel::after{content:"✓";position:absolute;top:4px;right:6px;color:var(--amber);font-weight:700}
+.giftsum{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.giftsum s{color:var(--muted)}.giftsum b{font-size:24px}
+@media(max-width:820px){.split{grid-template-columns:1fr}.pick{grid-template-columns:repeat(4,1fr)}}
+
+/* how / visit / faq */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.how div{border-top:1px solid var(--amber);padding-top:18px}.how b{font-family:var(--serif);font-size:28px;font-weight:500}
+.how p{color:var(--muted);margin:6px 0 0}
+@media(max-width:820px){.how{grid-template-columns:1fr}}
+.visit{display:grid;grid-template-columns:1fr 1.2fr;gap:22px;align-items:stretch}
+.visit .panel dl{margin:0}.visit dt{color:var(--muted);font-size:13px;margin-top:18px}.visit dd{margin:2px 0 0;font-size:18px}
+.visit iframe{width:100%;height:100%;min-height:340px;border:0;border-radius:30px;filter:grayscale(.6) invert(.9) hue-rotate(180deg)}
+@media(max-width:820px){.visit{grid-template-columns:1fr}}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-family:var(--serif);font-size:26px;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--amber)}details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:10px 0 0;max-width:70ch}
+footer{padding:40px 0 110px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* modal */
+dialog{border:0;padding:0;background:var(--plum);color:var(--text);border-radius:28px;max-width:860px;width:calc(100% - 28px)}
+dialog::backdrop{background:rgba(8,4,8,.72);backdrop-filter:blur(4px)}
+.m{display:grid;grid-template-columns:1fr 1.1fr}.m img{height:100%;object-fit:cover}
+.m .in{padding:32px}.m h3{font-size:44px}.m .mood{color:#d6c7ba;margin:10px 0 18px}
+.m .layers div{display:grid;grid-template-columns:90px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.m .layers span{color:var(--muted);font-size:13px}
+.vols{display:flex;gap:8px;margin:20px 0 6px;flex-wrap:wrap}
+.vol{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:14px;padding:10px 14px;cursor:pointer;font:600 14px var(--sans);text-align:left}
+.vol small{display:block;color:var(--muted);font-weight:500}.vol.on{border-color:var(--amber);background:#3a2133}
+.x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(20,12,20,.7);color:var(--text);font-size:20px;cursor:pointer}
+@media(max-width:720px){.m{grid-template-columns:1fr}.m img{max-height:300px;width:100%}.m .in{padding:22px}}
+
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}
+.bar .btn{width:100%;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+@media(max-width:820px){.bar{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.maplink{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-height:300px;text-decoration:none;background:radial-gradient(circle at 70% 30%,rgba(224,164,88,.35),transparent 55%),var(--plum)!important}.maplink b{font-family:var(--serif);font-size:34px;font-weight:500}.maplink span{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#">SPRINT<small>parfum</small></a>
+  <nav><a href="#pick">Підбір аромату</a><a href="#catalog">Каталог</a><a href="#samples">Пробники</a><a href="#gift">Подарунок</a><a href="#visit">Як знайти</a></nav>
+  <a class="btn ghost" id="tgTop" style="padding:10px 18px">Telegram</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Аромат, який пасуватиме саме вам</h1>
+    <p>Парфумерія в магазині SPRINT у Слобожанському. Дайте відповідь на чотири питання, і ми підкажемо три аромати під ваш настрій та сезон.</p>
+    <div class="cta"><a class="btn gold" href="#pick">Підібрати аромат</a><a class="btn ghost" href="#catalog">Дивитися всі</a></div>
+    <div class="meta"><div><b>12</b>ароматів</div><div><b>від 120 ₴</b>пробник 5 мл</div><div><b>8:00</b>відкриваємось</div></div>
+  </div>
+  <div class="stage">
+    <img src="img/1.jpg" alt="Флакон аромату Amber Night">
+    <canvas id="mist"></canvas>
+    <div class="note-chip" style="top:14%;left:2%"><i>верх</i>бергамот</div>
+    <div class="note-chip" style="top:40%;right:0;animation-delay:-2s"><i>серце</i>ладан, троянда</div>
+    <div class="note-chip" style="bottom:16%;left:6%;animation-delay:-4s"><i>база</i>амбра, ваніль</div>
+  </div>
+</div></section>
+
+<section id="pick"><div class="wrap">
+  <h2>Підбір за хвилину</h2>
+  <p class="lead">Не знаєте, з чого почати? Оберіть, що вам ближче, і ми покажемо аромати з найкращим збігом.</p>
+  <div class="quiz">
+    <ol class="steps" id="steps"><li>Для кого</li><li>Коли носити</li><li>Що подобається</li><li>Наскільки помітно</li><li>Ваші аромати</li></ol>
+    <div class="q" id="q"></div>
+  </div>
+</div></section>
+
+<section id="catalog"><div class="wrap">
+  <h2>Каталог</h2>
+  <p class="lead">Натисніть на аромат, щоб побачити піраміду нот, стійкість і ціни за об'єм.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Як розкривається аромат</h2>
+  <p class="lead">Кожен парфум звучить по-різному через годину й через вечір. Тому в каталозі ми пишемо всі три шари нот.</p>
+  <div class="pyr">
+    <div style="--c:#f2b33d"><span class="t">перші 15 хвилин</span><b>Верхні ноти</b><p>Те, що ви відчуваєте одразу: цитруси, ягоди, спеції. Яскраво, але швидко минає.</p></div>
+    <div style="--c:#e8a0b4"><span class="t">2–4 години</span><b>Серце</b><p>Характер аромату: квіти, трави, тютюн. Саме це чують люди поруч із вами.</p></div>
+    <div style="--c:#c8771e"><span class="t">до кінця дня</span><b>База</b><p>Шлейф, що лишається на одязі: ваніль, амбра, деревина, мускус.</p></div>
+  </div>
+</div></section>
+
+<section id="samples"><div class="wrap split">
+  <div class="panel">
+    <h3>Спершу спробуйте</h3>
+    <p>Будь-який аромат є пробником 5 мл. Цього вистачить на 2–3 тижні, щоб зрозуміти, чи ваш.</p>
+    <div class="big">від 120 ₴</div>
+    <p>А в магазині можна понюхати все наживо, перш ніж купувати.</p>
+  </div>
+  <div class="panel" id="gift">
+    <h3>Подарунковий набір</h3>
+    <p>Оберіть три пробники, ми запакуємо їх у коробку. Знижка 15% на набір.</p>
+    <div class="pick" id="pickGift"></div>
+    <div class="giftsum"><div id="giftText">Оберіть 3 аромати</div><a class="btn gold" id="giftBtn" aria-disabled="true">Замовити набір</a></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Як отримати</h2>
+  <p class="lead">Оформлення через наш Telegram-бот: обираєте аромат і об'єм, бот збирає замовлення й передає продавцю.</p>
+  <div class="how">
+    <div><b>Самовивіз</b><p>Забираєте в магазині SPRINT на ринку, можна понюхати й порівняти на місці.</p></div>
+    <div><b>Нова пошта</b><p>Відправляємо по Україні. Оплата на картку або при отриманні.</p></div>
+    <div><b>Подарунок</b><p>Загорнемо в коробку й додамо листівку з вашим побажанням.</p></div>
+  </div>
+</div></section>
+
+<section id="visit"><div class="wrap visit">
+  <div class="panel">
+    <h3>Магазин SPRINT</h3>
+    <p>Взуття й парфумерія в одному місці.</p>
+    <dl><dt>Адреса</dt><dd id="addr"></dd><dt>Графік</dt><dd id="hours"></dd><dt>Замовлення</dt><dd><a id="tgLink"></a></dd></dl>
+  </div>
+  <a class="panel maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A1%D0%BB%D0%BE%D0%B1%D0%BE%D0%B6%D0%B0%D0%BD%D1%81%D1%8C%D0%BA%D0%B5%20%D1%80%D0%B8%D0%BD%D0%BE%D0%BA" target="_blank" rel="noopener"><b>📍 Відкрити на карті</b><span>Центральна вулиця, центр ринку, Слобожанське</span></a>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Питання</h2>
+  <details><summary>Скільки тримається аромат?</summary><p>Залежить від аромату: біля кожного в каталозі є шкала стійкості з трьох крапок. Східні й солодкі тримаються найдовше, свіжі й цитрусові легші.</p></details>
+  <details><summary>Як обрати аромат у подарунок?</summary><p>Візьміть набір із трьох пробників: людина сама обере улюблений, а повний флакон можна докупити потім.</p></details>
+  <details><summary>Чи можна понюхати перед покупкою?</summary><p>Так, у магазині SPRINT є тестери всіх ароматів. Приходьте з 8:00 до 14:00, крім понеділка.</p></details>
+  <details><summary>Як оформити замовлення?</summary><p>Натисніть «Замовити» біля аромату: відкриється наш Telegram-бот з уже обраним ароматом і об'ємом. Лишається вказати телефон і спосіб доставки.</p></details>
+</div></section>
+
+<footer><div class="wrap"><span>SPRINT parfum · Слобожанське</span><span>Демо-версія сайту</span></div></footer>
+<div class="bar"><a class="btn gold" id="tgBar">Замовити в Telegram</a></div>
+
+<dialog id="dlg"></dialog>
+
+<script src="data.js"></script>
+<script>
+const $ = s => document.querySelector(s), FAM = SP.fams;
+const famName = f => FAM[f][0];
+const dots = p => `<span class="dots" title="Стійкість">${[1,2,3].map(i=>`<i class="${i<=p?'f':''}"></i>`).join("")}</span>`;
+["#tgTop","#tgBar","#tgLink"].forEach(s => { $(s).href = `https://t.me/${SP.bot}`; });
+$("#tgLink").textContent = "@" + SP.bot; $("#addr").textContent = SP.address; $("#hours").textContent = SP.hours;
+
+function card(it, extra = "") {
+  return `<article class="card" data-id="${it.id}" tabindex="0">${extra}
+    <div class="ph"><img src="img/${it.id}.jpg" alt="${it.name}" loading="lazy"></div>
+    <div class="in"><h3>${it.name}</h3><div class="fam">${famName(it.fam)} · ${SP.genders[it.g]}</div>
+    <div class="notes">${it.top}, ${it.heart}</div>
+    <div class="row"><span class="price"><small>від</small> ${SP.from(it)} ₴</span>${dots(it.power)}</div></div></article>`;
+}
+
+/* каталог */
+const flt = {g: "all", fam: "all"};
+function renderFilters() {
+  const g = [["all","Усі"],...Object.entries(SP.genders)], f = Object.entries(FAM).map(([k,v]) => [k, v[2]+" "+v[0]]);
+  $("#filters").innerHTML = g.map(([k,l]) => `<button class="chip ${flt.g===k?'on':''}" data-g="${k}">${l}</button>`).join("")
+    + `<span class="sep"></span>` + [["all","Усі родини"],...f].map(([k,l]) => `<button class="chip ${flt.fam===k?'on':''}" data-f="${k}">${l}</button>`).join("");
+}
+function renderGrid() {
+  const list = SP.items.filter(it => (flt.g==="all" || it.g===flt.g || (flt.g!=="u" && it.g==="u")) && (flt.fam==="all" || it.fam===flt.fam));
+  $("#grid").innerHTML = list.length ? list.map(it => card(it)).join("") : `<p class="lead">Такого поєднання поки немає. Спробуйте іншу родину.</p>`;
+}
+$("#filters").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return;
+  if (b.dataset.g) flt.g = b.dataset.g; if (b.dataset.f) flt.fam = b.dataset.f; renderFilters(); renderGrid(); });
+renderFilters(); renderGrid();
+
+/* картка аромату */
+function openItem(id) {
+  const it = SP.byId(id); let vol = "30";
+  const dlg = $("#dlg");
+  const draw = () => {
+    dlg.innerHTML = `<button class="x" aria-label="Закрити" onclick="dlg.close()">×</button><div class="m">
+      <img src="img/${it.id}.jpg" alt="${it.name}"><div class="in">
+      <div class="fam" style="color:var(--amber)">${FAM[it.fam][2]} ${famName(it.fam)} · ${SP.genders[it.g]}</div>
+      <h3>${it.name}</h3><p class="mood">${it.mood}</p>
+      <div class="layers"><div><span>Верх</span>${it.top}</div><div><span>Серце</span>${it.heart}</div><div><span>База</span>${it.base}</div>
+      <div><span>Сезон</span>${it.seasons.map(s=>SP.seasons[s]).join(", ")}</div><div><span>Стійкість</span>${dots(it.power)}</div></div>
+      <div class="vols">${SP.vols.map(v => `<button class="vol ${v===vol?'on':''}" data-v="${v}">${v} мл<small>${it.prices[v]} ₴</small></button>`).join("")}</div>
+      <p style="color:var(--muted);font-size:13px;margin:0 0 18px">${vol==="5" ? "Пробник: щоб спершу спробувати." : "Флакон-спрей."}</p>
+      <a class="btn gold" href="${SP.link(it.id, vol)}" target="_blank" rel="noopener">Замовити ${vol} мл за ${it.prices[vol]} ₴</a></div></div>`;
+    dlg.querySelectorAll(".vol").forEach(b => b.onclick = () => { vol = b.dataset.v; draw(); });
+  };
+  draw(); dlg.showModal();
+}
+const dlg = $("#dlg");
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+document.addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openItem(+c.dataset.id); });
+document.addEventListener("keydown", e => { const c = e.target.closest && e.target.closest(".card"); if (c && e.key === "Enter") openItem(+c.dataset.id); });
+
+/* підбір */
+const Q = [
+  {k:"g", t:"Для кого аромат?", h:"Унісекс-аромати покажемо в будь-якому разі.", o:[["f","🌷","Для неї"],["m","🎩","Для нього"],["u","✨","Неважливо"]]},
+  {k:"when", t:"Коли носитимете?", h:"Оберіть найчастіший випадок.", o:[["day","☀️","Щодня","робота, навчання"],["evening","🌙","На вечір","побачення, свята"],["warm","🌿","Тепла пора","весна, літо"],["cold","❄️","Холодна пора","осінь, зима"]]},
+  {k:"fam", t:"Що вам подобається?", h:"Можна обрати кілька.", multi:true, o:Object.entries(FAM).map(([k,v]) => [k, v[2], v[0], {fresh:"море, зелень",citrus:"апельсин, лайм",floral:"троянда, півонія",sweet:"ваніль, карамель",oriental:"амбра, уд",woody:"кедр, ветивер"}[k]])},
+  {k:"power", t:"Наскільки помітно?", h:"Ми підберемо стійкість.", o:[["1","🪶","Легко","чути лише зблизька"],["2","🌤","Помірно","на весь день"],["3","🔥","Зі шлейфом","запам'ятовують"]]},
+];
+const ans = {fam: []}; let step = 0;
+function score(it) {
+  let s = 0;
+  if (ans.g === "u" || it.g === ans.g) s += 3; else if (it.g === "u") s += 2;
+  if (ans.fam.includes(it.fam)) s += 4;
+  if (ans.when === "warm" && it.seasons.some(x => x==="spring"||x==="summer")) s += 2;
+  if (ans.when === "cold" && it.seasons.some(x => x==="autumn"||x==="winter")) s += 2;
+  if (ans.when === "day" && it.power <= 2) s += 2;
+  if (ans.when === "evening" && it.power >= 2) s += 2;
+  s += 2 - Math.abs(it.power - (+ans.power || 2));
+  return s;
+}
+function renderQuiz() {
+  document.querySelectorAll("#steps li").forEach((li, i) => { li.className = i === step ? "on" : i < step ? "ok" : ""; });
+  if (step === Q.length) {
+    const top = SP.items.map(it => [it, score(it)]).filter(([it]) => ans.g==="u" || it.g===ans.g || it.g==="u")
+      .sort((a, b) => b[1] - a[1]).slice(0, 3);
+    $("#q").innerHTML = `<h3>Ваші аромати</h3><p class="hint">Натисніть, щоб побачити ноти та замовити.</p>
+      <div class="res">${top.map(([it, s]) => card(it, `<span class="pct">збіг ${Math.min(99, Math.round(s/13*100))}%</span>`)).join("")}</div>
+      <div class="qnav"><button class="btn ghost" id="again">Пройти ще раз</button></div>`;
+    $("#again").onclick = () => { step = 0; ans.fam = []; delete ans.g; delete ans.when; delete ans.power; renderQuiz(); };
+    return;
+  }
+  const q = Q[step];
+  $("#q").innerHTML = `<h3>${q.t}</h3><p class="hint">${q.h}</p><div class="opts">${q.o.map(([v, ic, l, sm]) =>
+    `<button class="opt ${(q.multi ? ans.fam.includes(v) : ans[q.k]===v) ? 'sel' : ''}" data-v="${v}"><span>${ic}</span>${l}${sm ? `<small>${sm}</small>` : ""}</button>`).join("")}</div>
+    <div class="qnav">${step ? `<button class="btn ghost" id="back">Назад</button>` : "<span></span>"}
+    ${q.multi ? `<button class="btn gold" id="next">Далі</button>` : ""}</div>`;
+  $("#q").querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    if (q.multi) { const i = ans.fam.indexOf(b.dataset.v); i < 0 ? ans.fam.push(b.dataset.v) : ans.fam.splice(i, 1); b.classList.toggle("sel"); }
+    else { ans[q.k] = b.dataset.v; step++; renderQuiz(); }
+  });
+  if ($("#back")) $("#back").onclick = () => { step--; renderQuiz(); };
+  if ($("#next")) $("#next").onclick = () => { step++; renderQuiz(); };
+}
+renderQuiz();
+
+/* набір */
+const gift = [];
+$("#pickGift").innerHTML = SP.items.map(it => `<button data-id="${it.id}" aria-label="${it.name}" title="${it.name}"><img src="img/${it.id}.jpg" alt=""></button>`).join("");
+$("#pickGift").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  const id = +b.dataset.id, i = gift.indexOf(id);
+  if (i >= 0) gift.splice(i, 1); else if (gift.length < 3) gift.push(id); else return;
+  b.classList.toggle("sel", gift.includes(id));
+  const sum = gift.reduce((s, id) => s + SP.byId(id).prices["5"], 0), price = Math.round(sum * .85 / 10) * 10;
+  $("#giftText").innerHTML = gift.length < 3 ? `Обрано ${gift.length} з 3` : `${gift.map(id=>SP.byId(id).name).join(", ")}<br><s>${sum} ₴</s> <b>${price} ₴</b>`;
+  const btn = $("#giftBtn");
+  if (gift.length === 3) { btn.href = `https://t.me/${SP.bot}?start=gift_${gift.join("-")}`; btn.target = "_blank"; btn.removeAttribute("aria-disabled"); btn.style.opacity = 1; }
+  else { btn.removeAttribute("href"); btn.style.opacity = .5; }
+});
+$("#giftBtn").style.opacity = .5;
+
+/* «туман» над флаконом */
+(() => {
+  const c = $("#mist"), x = c.getContext("2d"); if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let w, h, P = [];
+  const size = () => { w = c.width = c.offsetWidth * devicePixelRatio; h = c.height = c.offsetHeight * devicePixelRatio; };
+  size(); addEventListener("resize", size);
+  const add = () => P.push({x: w*(.22+Math.random()*.56), y: h*(.45+Math.random()*.35), r: (20+Math.random()*40)*devicePixelRatio,
+    vx: (Math.random()-.5)*.5, vy: -(.2+Math.random()*.4), a: .0, life: 0});
+  (function tick() {
+    x.clearRect(0, 0, w, h); if (P.length < 70 && Math.random() < .5) add();
+    P.forEach(p => { p.life++; p.x += p.vx + Math.sin(p.life/40)*.4; p.y += p.vy; p.r += .08;
+      p.a = Math.min(.09, p.life/260) * Math.max(0, 1 - p.life/420);
+      const g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); g.addColorStop(0, `rgba(240,200,140,${p.a})`); g.addColorStop(1, "rgba(240,200,140,0)");
+      x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); });
+    P = P.filter(p => p.life < 420); requestAnimationFrame(tick);
+  })();
+})();
+</script>
+</body>
+</html>
